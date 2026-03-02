@@ -57,7 +57,7 @@ MiniPdf.sln
 
 | Element             | Convention             | Example                          |
 |---------------------|------------------------|----------------------------------|
-| Namespace           | `MiniPdf`              | `namespace MiniPdf;`             |
+| Namespace           | `MiniSoftware`              | `namespace MiniSoftware;`             |
 | Public class        | PascalCase             | `PdfDocument`, `PdfPage`         |
 | Public method       | PascalCase             | `AddPage()`, `Save()`            |
 | Public property     | PascalCase             | `Width`, `Height`, `Pages`       |

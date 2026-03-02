@@ -60,7 +60,7 @@ dotnet add package MiniPdf
 ```
 
 ```csharp
-using MiniPdf;
+using MiniSoftware;
 
 // File → File
 MiniPdf.ConvertToPdf("report.xlsx", "report.pdf");
