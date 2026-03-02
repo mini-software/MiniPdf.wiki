@@ -14,7 +14,7 @@ dotnet add package MiniPdf
 |----------|-------|
 | Package ID | `MiniPdf` |
 | Authors | shps951023 |
-| License | MIT |
+| License | Apache-2.0 |
 | Tags | pdf, excel, xlsx, converter, text, minipdf |
 | Repository | https://github.com/shps951023/MiniPdf |
 
