@@ -1,13 +1,13 @@
 # Benchmark — Self-Evolution Pipeline
 
-MiniPdf uses a self-evolution benchmark pipeline to measure output quality against **LibreOffice** as the reference renderer across 60 classic Excel scenarios.
+MiniPdf uses a self-evolution benchmark pipeline to measure output quality against **LibreOffice** as the reference renderer across 120 classic Excel scenarios.
 
 ---
 
 ## Pipeline Architecture
 
 ```
-generate_classic_xlsx.py  →  60 .xlsx files
+generate_classic_xlsx.py  →  120 .xlsx files
         │
         ├──► dotnet (MiniPdf)    →  ./pdf_output/classic*.pdf
         └──► LibreOffice          →  ./reference_pdfs/classic*.pdf
@@ -68,9 +68,11 @@ The report is written to `tests/MiniPdf.Benchmark/reports/`:
 
 ---
 
-## Current Results (2026-03-02)
+## Current Results (2026-03-03)
 
-**Average overall score: 96.2%** across 60 test cases.
+**Average overall score: 94.7%** across 120 test cases (97 Excellent, 21 Acceptable, 2 Needs Improvement).
+
+Test cases classic61–classic120 include **chart rendering** scenarios (bar, line, area, pie, scatter, radar).
 
 | # | Test Case | Text | Visual | Pages | Overall |
 |---|-----------|------|--------|-------|---------|
@@ -143,27 +145,28 @@ The report is written to `tests/MiniPdf.Benchmark/reports/`:
 |-------|---------------|-----------|
 | Long text not paginated | classic09 (20.3%) | MiniPdf renders all content in 1 page; LibreOffice paginates at ~60 lines |
 | CJK / Unicode glyphs | classic23, classic57 | Helvetica (built-in PDF font) does not include CJK code points |
-| Wide description columns | classic44, classic49, classic51 | Natural column width spills email/description across a second column group |
-
+| Wide description columns | classic44, classic49, classic51 | Natural column width spills email/description across a second column group || No 3-D chart effects | chart scenarios | 3-D chart styles rendered as flat 2-D equivalents |
+| Fixed chart color palette | chart scenarios | Custom theme colors from chart XML not yet read |
+| Unsupported chart types | stock, bubble, combo | Fall back to basic bar renderer |
 ---
 
 ## Adding New Test Cases
 
 1. **Add the generator** in `tests/MiniPdf.Scripts/generate_classic_xlsx.py`:
    ```python
-   def classic61_my_new_scenario():
+   def classic121_my_new_scenario():
        wb = Workbook()
        ws = wb.active
        ws.append(["Col1", "Col2"])
        ws.append(["val1", "val2"])
-       save(wb, "classic61_my_new_scenario.xlsx")
+       save(wb, "classic121_my_new_scenario.xlsx")
    ```
    Register it in `main()` → `generators` list.
 
 2. **Add the C# test** in `tests/MiniPdf.Tests/ClassicExcelToPdfTests.cs`:
    ```csharp
    [Fact]
-   public void Classic61_MyNewScenario()
+   public void Classic121_MyNewScenario()
    {
        using var xlsx = XlsxBuilder.Simple(
            new[] { "Col1", "Col2" },
@@ -194,7 +197,7 @@ Read report → find low-score cases
 AI fixes ExcelToPdfConverter.cs
      │
      ▼
-dotnet test (93 tests must pass)
+dotnet test (94 tests must pass)
      │
      ▼
 Re-run benchmark (--skip-generate --skip-reference)
