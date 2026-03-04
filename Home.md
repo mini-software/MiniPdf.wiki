@@ -8,7 +8,7 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) files to 
 
 | Page | Description |
 |------|-------------|
-| [Benchmark](Benchmark) | Self-evolution benchmark pipeline (120 test cases, 94.7% avg score) |
+| [Benchmark](Benchmark) | Self-evolution benchmark pipeline — 120 test cases, 96.4% avg score, 68 cases ≥ 99% |
 | [PDF Coding Standards](PDF-Coding-Standards) | Coding conventions and standards for the MiniPdf library |
 | [AI CI Reviewer Setup](AI-CI-Reviewer-Setup) | Copilot code review and Azure AI security scan |
 | [NuGet Package](NuGet-Package) | NuGet publishing workflow and configuration |
@@ -21,8 +21,10 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) files to 
 
 ### Key Features
 
-- **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors
+- **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors, cell alignment (left / center / right)
 - **Chart rendering** — Bar/column, line, area, pie/doughnut, scatter, radar charts as native PDF vector graphics
+- **Unicode support** — WinAnsiEncoding for Latin text + CID font (Arial) for CJK and non-Latin characters
+- **Excel row/column sizing** — Reads explicit row heights, column widths, and default dimensions from `.xlsx`
 - **Zero dependencies** — No external NuGet packages; uses `System.IO.Compression` + `System.Xml`
 - **Valid PDF 1.4** output compatible with all PDF readers
 - **Streaming API** — Works with files, paths, or `Stream` inputs
@@ -33,19 +35,24 @@ Charts are rendered as **native PDF vector graphics** (rectangles + line segment
 
 | Chart Type | Status |
 |------------|--------|
-| Bar / Column (clustered & stacked) | ✅ Supported |
-| Line | ✅ Supported |
-| Area (filled) | ✅ Supported |
-| Pie / Doughnut | ✅ Supported |
-| Scatter | ✅ Supported |
-| Radar | ✅ Supported |
+| Bar / Column (clustered, stacked, % stacked) | ✅ Supported |
+| Horizontal Bar | ✅ Supported |
+| Line (with markers) | ✅ Supported |
+| Area (filled, stacked, % stacked) | ✅ Supported |
+| Pie / Doughnut | ✅ Supported (data labels, legend) |
+| Scatter (XY) | ✅ Supported (dedicated renderer) |
+| Radar | ✅ Supported (spoke labels) |
 | Stock / Bubble / Combo | ⚠️ Fallback (basic bar) |
 
 Additional chart features:
-- **NiceAxisScale** — round-number Y-axis bounds (0 / 5,000 / 10,000 …) matching LibreOffice
-- **Color palette** — 8 standard chart colors cycled across series
+- **NiceAxisScale** — round-number axis bounds (0 / 5,000 / 10,000 …) matching LibreOffice
+- **Axis format codes** — reads `numFmt` from chart XML (e.g., `#,##0` for thousand separators)
+- **Percent-stacked axes** — Y-axis shows 0% – 100% for percent-stacked bar/area charts
+- **Color palette** — LibreOffice-compatible 8-color chart palette
+- **Chart title clipping** — titles clipped to chart width using FittingChars
+- **Pie data labels** — percentage labels when `showPercent` is enabled in chart XML
 - **Overflow pages** — right-anchored charts automatically spill to a second page
-- **Legend** — rendered below the chart area
+- **Legend** — rendered below the chart area (reversed order for stacked series)
 
 ### Repository Structure
 
@@ -94,15 +101,14 @@ using var stream = File.OpenRead("report.xlsx");
 byte[] pdf = MiniPdf.ConvertToPdf(stream);
 ```
 
-### Benchmark Summary (as of 2026-03-03)
+### Benchmark Summary (as of 2026-03-04)
 
 | Metric | Value |
 |--------|-------|
 | Test cases | 120 |
-| Average score | **94.7%** |
-| 🟢 Excellent (≥ 90%) | 97 |
-| 🟡 Acceptable (70–90%) | 21 |
-| 🔴 Needs improvement (< 70%) | 2 |
+| Average score | **96.4%** |
+| Cases ≥ 99% | 68 / 120 |
+| 🟢 Excellent (≥ 90%) | 105+ |
 | C# unit tests passing | 94 / 94 |
 
 See [Benchmark](Benchmark) for the full pipeline and score table.
