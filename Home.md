@@ -1,6 +1,6 @@
 # MiniPdf Wiki
 
-A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) files to PDF — including **chart rendering**.
+A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) and Word (`.docx`) files to PDF — including **chart rendering**.
 
 ---
 
@@ -13,16 +13,18 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) files to 
 | [PDF Coding Standards](PDF-Coding-Standards) | Coding conventions and standards for the MiniPdf library |
 | [AI CI Reviewer Setup](AI-CI-Reviewer-Setup) | Copilot code review and Azure AI security scan |
 | [NuGet Package](NuGet-Package) | NuGet publishing workflow and configuration |
+| [DOCX-to-PDF Implementation Session 2026-03-05](DOCX-to-PDF-Implementation-Session-2026-03-05) | DOCX conversion: 30 test cases, 98.7% avg score, all cases Excellent |
 
 ---
 
 ## Project Overview
 
-**MiniPdf** converts Excel `.xlsx` files to paginated PDF without any external dependencies — only built-in .NET APIs. Charts embedded in Excel worksheets are rendered as native PDF vector graphics.
+**MiniPdf** converts Excel `.xlsx` and Word `.docx` files to paginated PDF without any external dependencies — only built-in .NET APIs. Charts embedded in Excel worksheets are rendered as native PDF vector graphics.
 
 ### Key Features
 
 - **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors, cell alignment (left / center / right), vertical alignment (top / center / bottom)
+- **Word-to-PDF** — Paragraphs, headings, tables, images, bullet/numbered lists, line spacing, page breaks (98.7% benchmark avg)
 - **Chart rendering** — Bar/column, line, area, pie/doughnut, scatter, radar charts as native PDF vector graphics
 - **Cell styling** — Font sizes, bold/italic, cell borders (thin/medium/thick/dashed), fill colors, pattern fills, merged cells
 - **Number formatting** — General, currency, percentage, scientific notation, date/time formats with auto-fit to column width
