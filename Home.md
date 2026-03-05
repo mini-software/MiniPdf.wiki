@@ -8,7 +8,8 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) files to 
 
 | Page | Description |
 |------|-------------|
-| [Benchmark](Benchmark) | Self-evolution benchmark pipeline — 120 test cases, 96.4% avg score, 68 cases ≥ 99% |
+| [Benchmark](Benchmark) | Self-evolution benchmark pipeline — 150 test cases, 97.1% avg score, 100 cases ≥ 99% |
+| [Benchmark Optimization Session 2026-03-05](Benchmark-Optimization-Session-2026-03-05) | Detailed session log: 64→100 passing cases, all code changes and insights |
 | [PDF Coding Standards](PDF-Coding-Standards) | Coding conventions and standards for the MiniPdf library |
 | [AI CI Reviewer Setup](AI-CI-Reviewer-Setup) | Copilot code review and Azure AI security scan |
 | [NuGet Package](NuGet-Package) | NuGet publishing workflow and configuration |
@@ -21,8 +22,10 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) files to 
 
 ### Key Features
 
-- **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors, cell alignment (left / center / right)
+- **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors, cell alignment (left / center / right), vertical alignment (top / center / bottom)
 - **Chart rendering** — Bar/column, line, area, pie/doughnut, scatter, radar charts as native PDF vector graphics
+- **Cell styling** — Font sizes, bold/italic, cell borders (thin/medium/thick/dashed), fill colors, pattern fills, merged cells
+- **Number formatting** — General, currency, percentage, scientific notation, date/time formats with auto-fit to column width
 - **Unicode support** — WinAnsiEncoding for Latin text + CID font (Arial) for CJK and non-Latin characters
 - **Excel row/column sizing** — Reads explicit row heights, column widths, and default dimensions from `.xlsx`
 - **Zero dependencies** — No external NuGet packages; uses `System.IO.Compression` + `System.Xml`
