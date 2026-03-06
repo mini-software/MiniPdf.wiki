@@ -14,6 +14,7 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) and Word 
 | [AI CI Reviewer Setup](AI-CI-Reviewer-Setup) | Copilot code review and Azure AI security scan |
 | [NuGet Package](NuGet-Package) | NuGet publishing workflow and configuration |
 | [DOCX-to-PDF Implementation Session 2026-03-05](DOCX-to-PDF-Implementation-Session-2026-03-05) | DOCX conversion: 30 test cases, 98.7% avg score, all cases Excellent |
+| [DOCX Benchmark Expansion Session 2026-03-06](DOCX-Benchmark-Expansion-Session-2026-03-06) | Expanded to 60 DOCX cases, 97.4% avg score, tab stops, cell padding, shading fixes |
 
 ---
 
@@ -24,7 +25,7 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) and Word 
 ### Key Features
 
 - **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors, cell alignment (left / center / right), vertical alignment (top / center / bottom)
-- **Word-to-PDF** — Paragraphs, headings, tables, images, bullet/numbered lists, line spacing, page breaks (98.7% benchmark avg)
+- **Word-to-PDF** — Paragraphs, headings, tables, images, bullet/numbered lists, line spacing, page breaks, tab stops, paragraph shading (97.4% benchmark avg across 60 cases)
 - **Chart rendering** — Bar/column, line, area, pie/doughnut, scatter, radar charts as native PDF vector graphics
 - **Cell styling** — Font sizes, bold/italic, cell borders (thin/medium/thick/dashed), fill colors, pattern fills, merged cells
 - **Number formatting** — General, currency, percentage, scientific notation, date/time formats with auto-fit to column width
