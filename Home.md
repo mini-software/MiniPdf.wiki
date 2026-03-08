@@ -8,8 +8,9 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) and Word 
 
 | Page | Description |
 |------|-------------|
-| [Benchmark](Benchmark) | Self-evolution benchmark pipeline — 150 test cases, 97.1% avg score, 100 cases ≥ 99% |
-| [Benchmark Optimization Session 2026-03-05](Benchmark-Optimization-Session-2026-03-05) | Detailed session log: 64→100 passing cases, all code changes and insights |
+| [Benchmark](Benchmark) | Self-evolution benchmark pipeline — 180 test cases per format |
+| [Benchmark Optimization Session 2026-03-05](Benchmark-Optimization-Session-2026-03-05) | XLSX optimization: 64→100 passing cases, all code changes and insights |
+| [Benchmark Optimization Session 2026-03-08](Benchmark-Optimization-Session-2026-03-08) | XLSX + DOCX optimization: header/footer, paragraph borders, font-aware widths, virtual wrap fix |
 | [PDF Coding Standards](PDF-Coding-Standards) | Coding conventions and standards for the MiniPdf library |
 | [AI CI Reviewer Setup](AI-CI-Reviewer-Setup) | Copilot code review and Azure AI security scan |
 | [NuGet Package](NuGet-Package) | NuGet publishing workflow and configuration |
@@ -26,7 +27,7 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) and Word 
 ### Key Features
 
 - **Excel-to-PDF** — Automatic column layout, multi-page, text wrapping, font colors, cell alignment (left / center / right), vertical alignment (top / center / bottom)
-- **Word-to-PDF** — Paragraphs, headings, tables, images, bullet/numbered lists, line spacing, page breaks, tab stops, paragraph shading (97.0% benchmark avg across 120 cases)
+- **Word-to-PDF** — Paragraphs, headings, tables, images, bullet/numbered lists, line spacing, page breaks, tab stops, paragraph shading, headers/footers, paragraph borders (97.6% benchmark avg across 180 cases)
 - **Chart rendering** — Bar/column, line, area, pie/doughnut, scatter, radar charts as native PDF vector graphics
 - **Cell styling** — Font sizes, bold/italic, cell borders (thin/medium/thick/dashed), fill colors, pattern fills, merged cells
 - **Number formatting** — General, currency, percentage, scientific notation, date/time formats with auto-fit to column width
