@@ -17,6 +17,7 @@ A minimal, zero-dependency .NET library for converting Excel (`.xlsx`) and Word 
 | [DOCX-to-PDF Implementation Session 2026-03-05](DOCX-to-PDF-Implementation-Session-2026-03-05) | DOCX conversion: 30 test cases, 98.7% avg score, all cases Excellent |
 | [DOCX Benchmark Expansion Session 2026-03-06](DOCX-Benchmark-Expansion-Session-2026-03-06) | Expanded to 60 DOCX cases, 97.4% avg score, tab stops, cell padding, shading fixes |
 | [DOCX Benchmark Expansion Session 2 2026-03-06](DOCX-Benchmark-Expansion-Session-2-2026-03-06) | Expanded to 120 DOCX cases, 97.0% avg score, border detection, docDefaults parsing |
+| [XLSX Benchmark Expansion Session 2026-03-09](XLSX-Benchmark-Expansion-Session-2026-03-09) | Expanded to 190 XLSX cases, 96.9% avg score, feedback tracker & image grid test cases |
 
 ---
 
